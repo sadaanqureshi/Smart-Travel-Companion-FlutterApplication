@@ -84,7 +84,6 @@ class _FilterScreenState extends State<FilterScreen> {
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
-                  // YAHAN FIX KIYA HAI: RoundedRectangleBorder use karna hai
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
                 ),
                 onPressed: () => Navigator.pop(context),

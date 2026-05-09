@@ -3,7 +3,7 @@ import '../../core/theme/app_colors.dart';
 import 'home_screen.dart';
 import 'favorites_screen.dart';
 import 'map_screen.dart';
-import 'profile_screen.dart'; // 1. Yeh import hona lazmi hai
+import 'profile_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -15,7 +15,6 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
 
-  // 2. YAHAN FIX KIYA HAI: Text('Profile Screen') hata kar actual screen lagayi hai
   final List<Widget> _screens = [
     const HomeScreen(),
     const MapScreen(),

@@ -37,17 +37,17 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      drawer: const AppDrawer(), // Drawer assign kiya
+      drawer: const AppDrawer(), 
       appBar: AppBar(
         systemOverlayStyle: isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
         backgroundColor: Colors.transparent,
         elevation: 0,
-        // Builder lagaya taake drawer open ho sakay
+        
         leading: Builder(
           builder: (context) => IconButton(
             icon: Icon(Icons.menu, color: topBarColor),
             onPressed: () {
-              Scaffold.of(context).openDrawer(); // Drawer kholne ka function
+              Scaffold.of(context).openDrawer(); 
             },
           ),
         ),
@@ -90,10 +90,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   suffixIcon: IconButton(
                     icon: const Icon(Icons.filter_list, color: Colors.grey),
                     onPressed: () {
-                      // YEH LINE ADD KARNI HAI: Is se search bar active nahi hoga aur keyboard band rahay ga
                       FocusScope.of(context).unfocus();
 
-                      // Phir filter screen par bhejein
                       context.push('/filter');
                     },
                   ),

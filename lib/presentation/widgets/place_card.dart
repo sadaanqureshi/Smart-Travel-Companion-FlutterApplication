@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:provider/provider.dart';
+import 'package:go_router/go_router.dart'; // GoRouter import lazmi hai
 import '../../core/theme/app_colors.dart';
 import '../../data/models/place_model.dart';
 import '../providers/place_provider.dart';
-import '../screens/detail_screen.dart';
 
-// 1. StatefulWidget mein convert kiya taake animation ki state manage ho
 class PlaceCard extends StatefulWidget {
   final PlaceModel place;
 
@@ -17,12 +16,11 @@ class PlaceCard extends StatefulWidget {
 }
 
 class _PlaceCardState extends State<PlaceCard> {
-  double _opacity = 0.0; // Shuru mein card gayab hoga (invisible)
+  double _opacity = 0.0; 
 
   @override
   void initState() {
     super.initState();
-    // 2. Screen load hone ke thori der baad opacity 1 kardi taake Fade-in effect aaye
     Future.delayed(const Duration(milliseconds: 150), () {
       if (mounted) {
         setState(() {
@@ -38,19 +36,19 @@ class _PlaceCardState extends State<PlaceCard> {
     final cardColor = isDark ? Colors.grey[800] : Colors.white;
     final textColor = isDark ? Colors.white : Colors.black;
 
-    // 3. YAHAN AnimatedOpacity LAGAYA HAI
     return AnimatedOpacity(
       duration: const Duration(milliseconds: 600),
       curve: Curves.easeIn,
       opacity: _opacity,
+      
+      //recent
       child: GestureDetector(
         onTap: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => DetailScreen(place: widget.place),
-            ),
-          );
+          // 1. Pehle jagah ko Recent list mein sab se top par dalo
+          context.read<PlaceProvider>().addToRecent(widget.place.id);
+          
+          // 2. Phir uski Detail Screen kholo (GoRouter ke zariye)
+          context.push('/detail', extra: widget.place);
         },
         child: Container(
           margin: const EdgeInsets.only(bottom: 16),
@@ -117,11 +115,12 @@ class _PlaceCardState extends State<PlaceCard> {
                         ],
                       ),
                     ),
+                    
+                    //fav
                     GestureDetector(
                       onTap: () {
                         context.read<PlaceProvider>().toggleFavorite(widget.place.id);
                       },
-                      // 4. YAHAN AnimatedContainer LAGAYA HAI (Heart Icon ke background ke liye)
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 300),
                         padding: const EdgeInsets.all(8),

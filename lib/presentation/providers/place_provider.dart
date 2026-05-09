@@ -11,6 +11,7 @@ class PlaceProvider extends ChangeNotifier {
   List<PlaceModel> _places = [];
   bool _isLoading = false;
   String _errorMessage = '';
+  final List<int> _recentIds = [];
 
   String _searchQuery = '';
   String _selectedFilter = 'All';
@@ -37,8 +38,22 @@ class PlaceProvider extends ChangeNotifier {
           place.title.toLowerCase().contains(_searchQuery.toLowerCase())).toList();
     }
 
+    if (selectedFilter == 'Recent') {
+      return _recentIds
+          .map((id) => _places.firstWhere((p) => p.id == id))
+          .toList();
+    }
+
     return filtered;
   }
+
+  void addToRecent(int placeId) {
+    _recentIds.remove(placeId); 
+    _recentIds.insert(0, placeId); 
+    notifyListeners(); 
+  }
+
+
 
   Future<void> fetchAndSetPlaces() async {
     _isLoading = true;
@@ -61,7 +76,7 @@ class PlaceProvider extends ChangeNotifier {
       await _saveToLocal();
     } catch (e) {
       if (_places.isEmpty) {
-        _errorMessage = 'Internet nahi hai aur purana data bhi nahi mila.';
+        _errorMessage = 'NO internet or NO data found';
       }
     } finally {
       _isLoading = false;
